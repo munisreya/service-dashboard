@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Service usage</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <div><p class="eyebrow">OPERATIONS / OVERVIEW</p><h1>Service usage</h1><p class="subtitle">30-day traffic and reliability snapshot</p></div>
+      <label class="filter">SERVICE <select id="serviceFilter"><option value="All">All services</option></select></label>
+    </header>
+    <section class="metrics" aria-label="Decision metrics">
+      <article class="metric"><span>Total usage</span><strong id="totalUsage">—</strong><small>requests in selected range</small></article>
+      <article class="metric"><span>Total errors</span><strong id="totalErrors">—</strong><small>reported failed requests</small></article>
+      <article class="metric"><span>Declining service</span><strong id="declining">—</strong><small id="decliningNote">request trend, latest 7 vs prior 7 days</small></article>
+    </section>
+    <section class="data-section">
+      <div class="section-head"><div><p class="eyebrow">DAILY BREAKDOWN</p><h2>Usage records</h2></div><span id="rowCount" class="row-count"></span></div>
+      <div class="table-wrap"><table><thead><tr><th>Date</th><th>Service</th><th>Region</th><th>Requests</th><th>Errors</th><th>p95 latency</th><th>Cost</th><th>Data quality</th></tr></thead><tbody id="rows"></tbody></table></div>
+      <p class="legend"><span class="dot"></span> Clean row <span class="dot issue"></span> Missing or invalid fields are shown as “—” and listed as a warning.</p>
+    </section>
+    <footer>Source: service-usage.json <span id="status">Loading…</span></footer>
+  </main>
+  <script src="/app.js" defer></script>
+</body>
+</html>
